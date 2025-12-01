@@ -212,6 +212,9 @@ summary {
   padding: 0;
   list-style-type: none;
 }
+.courses__filter:hover .courses__filter-button, .courses__filter:focus .courses__filter-button, .courses__filter:active .courses__filter-button {
+  border-bottom: 1px solid #ff3f3a;
+}
 .courses__filter-button {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -259,6 +262,7 @@ summary {
   right: 14px;
   -webkit-transform: translateY(-50%);
           transform: translateY(-50%);
+  pointer-events: none;
 }
 .courses__search {
   padding: 11px 31px 11px 15px;
@@ -299,7 +303,7 @@ summary {
 }
 .courses__list {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
   -webkit-box-pack: center;
       -ms-flex-pack: center;
           justify-content: center;
