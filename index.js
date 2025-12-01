@@ -153,7 +153,8 @@ function createCourses() {
       ({ imgSrc, type, title, price, author }) => `
       <li class="courses__list-item">
         <div 
-          class="courses__list-item-img" 
+          class="courses__list-item-img"
+          loading='lazy'
           style="background-image: url('./images/${imgSrc || 'default'}.jpg')"
         ></div>
 
