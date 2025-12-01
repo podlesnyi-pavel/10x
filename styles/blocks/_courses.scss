@@ -1,0 +1,248 @@
+@use '../variables' as var;
+
+.courses {
+  margin-top: 8px;
+
+  &__actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-top: 35px;
+
+    @media (min-width: 768px) {
+      margin-top: 85px;
+    }
+  }
+
+  &__filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+  }
+
+  &__filter-button {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background-color: transparent;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 160%;
+    text-transform: capitalize;
+    color: var.$gray-600;
+
+    &--active {
+      border: 1px solid var.$primary;
+      color: var.$primary;
+    }
+
+    & span > sup {
+      font-weight: 900;
+      font-size: 10px;
+      line-height: 150%;
+      text-align: center;
+      color: inherit;
+    }
+  }
+
+  &__input-wrapper {
+    position: relative;
+    flex-grow: 1;
+    max-width: 100%;
+    margin-left: auto;
+
+    @media (min-width: 480px) {
+      max-width: 315px;
+    }
+
+    & > img {
+      position: absolute;
+      top: 50%;
+      right: 14px;
+      transform: translateY(-50%);
+    }
+  }
+
+  &__search {
+    padding: 11px 31px 11px 15px;
+    border: 1px solid var.$gray-400;
+    border-radius: 4px;
+    width: 100%;
+    height: 44px;
+
+    &::placeholder {
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 150%;
+      color: var.$gray-600;
+    }
+  }
+
+  &__list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    justify-content: center;
+    gap: 10px;
+    margin: 0;
+    margin-top: 60px;
+    padding: 0;
+    list-style-type: none;
+
+    @media (min-width: 768px) {
+      gap: 30px;
+    }
+  }
+
+  &__list-item {
+    border: 1px solid var.$gray-300;
+    border-radius: 4px;
+    height: 438px;
+    box-shadow: 0 4px 4px -4px rgba(30, 33, 44, 0.03),
+      0 12px 10px -6px rgba(154, 156, 165, 0.04),
+      0 30px 24px -10px rgba(154, 156, 165, 0.05),
+      0 80px 80px -20px rgba(154, 156, 165, 0.08);
+    transition: scale var.$transition-default;
+    cursor: pointer;
+    overflow: hidden;
+
+    &:hover,
+    &:focus,
+    &:active {
+      scale: 1;
+    }
+
+    @media (min-width: 768px) {
+      &:hover,
+      &:focus,
+      &:active {
+        scale: 1.05;
+      }
+    }
+  }
+
+  &__list-item-img {
+    width: 100%;
+    height: 240px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: top center;
+  }
+
+  &__list-item-description {
+    display: flex;
+    flex-direction: column;
+    row-gap: 20px;
+    padding: 24px;
+  }
+
+  &__list-item-type {
+    width: max-content;
+    padding: 1px 8px;
+    border-radius: 4px;
+    background: var.$success;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 150%;
+    color: var.$white;
+    text-transform: capitalize;
+  }
+
+  &__list-item-title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 150%;
+    color: var.$gray-900;
+  }
+
+  &__list-item-price-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  &__list-item-price {
+    font-weight: 700;
+    font-size: 18px;
+    line-height: 150%;
+    color: var.$danger;
+
+    &::before {
+      content: '$';
+    }
+
+    & + .courses__list-item-author {
+      &::before {
+        content: '';
+        position: absolute;
+        left: -8px;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 1px;
+        height: 16px;
+        background-color: var.$gray-700;
+      }
+    }
+  }
+
+  &__list-item-author {
+    position: relative;
+    font-weight: 400;
+    font-size: 18px;
+    line-height: 150%;
+    color: var.$gray-700;
+  }
+
+  &__load-button {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    column-gap: 16px;
+    min-width: 116px;
+    margin: 80px auto 0;
+    border: none;
+    border-radius: 6px;
+    background-color: transparent;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 160%;
+    color: var.$gray-800;
+    transition: box-shadow var.$transition-default;
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    &--active {
+      & > img {
+        animation: rotate 2s linear infinite;
+      }
+    }
+
+    &:hover,
+    &:focus,
+    &:active {
+      box-shadow: 0 5px 10px var.$gray-900;
+    }
+  }
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
