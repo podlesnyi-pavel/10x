@@ -154,7 +154,6 @@ function createCourses() {
       <li class="courses__list-item">
         <div 
           class="courses__list-item-img"
-          loading='lazy'
           style="background-image: url('./images/${imgSrc || 'default'}.jpg')"
         ></div>
 
